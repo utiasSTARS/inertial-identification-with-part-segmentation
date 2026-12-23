@@ -1,0 +1,26 @@
+diff --git a/inertial-parameters-identification/InertialParametersEstimation.py b/inertial-parameters-identification/InertialParametersEstimation.py
+index ceb519c..fdad7ac 100644
+--- a/inertial-parameters-identification/InertialParametersEstimation.py
++++ b/inertial-parameters-identification/InertialParametersEstimation.py
+@@ -214,7 +214,7 @@ class Estimator:
+ 
+     #Uses the extends of the bounding-box of the object to put the error in perspective
+     def CentreOfMassErrorMetric(self, estimated_com_c, true_com_c, true_boundingbox):
+-        error_vector = np.array([0,0,0])
++        error_vector = np.zeros(3)
+         for i in range(0,3):
+             try:
+                 error_vector[i] = 100*( abs(estimated_com_c[i]-true_com_c[i]) / abs(true_boundingbox[i]) )
+diff --git a/inertial-parameters-identification/RunExperiments.py b/inertial-parameters-identification/RunExperiments.py
+index 21e6f08..8a573aa 100644
+--- a/inertial-parameters-identification/RunExperiments.py
++++ b/inertial-parameters-identification/RunExperiments.py
+@@ -48,7 +48,7 @@ for yaml_path in yaml_files:
+             estimate = est.estimate()
+             if algo == 'OLS':
+                 cond_number = est.get_condition_number()
+-                avg_cond_number[noise_scenario] += cond_number/(nb_tests/len(noise_scenarios))
++                avg_cond_number[noise_scenario] += cond_number/(nb_tests/(len(noise_scenarios)*len(algorithms_to_test)))
+             geodesic_error   = est.evaluate(estimate, metric='geodesic')
+             size_based_error = est.evaluate(estimate, metric='size-based')
+             relative_error   = est.evaluate(estimate, metric='relative')
